@@ -14,6 +14,15 @@
   (`claude-opus-4-1-20250805`, `claude-opus-4-1`) and Claude Opus 4
   (`claude-opus-4-20250514`, `claude-4-opus-20250514`) under
   `claude-opus-4-8`; `text-davinci-003` under `gpt-3.5-turbo-instruct`.
+- Add Gemini 2.0 Flash (`gemini-2.0-flash`, `gemini-2.0-flash-001`): 76B
+  active (MoE, 440B total; 44-132B), and Gemini 2.0 Flash-Lite
+  (`gemini-2.0-flash-lite`, `gemini-2.0-flash-lite-001`): 15B (dense; 8-28B).
+  Both tier 2, from the estimates in EcoLogits 0.11.1, the last release to
+  list them; Google shut both down on 2026-06-01.
+- Add more retired OpenAI models as proxies: o3 (`o3-2025-04-16`, `o3`)
+  under `gpt-5`, which OpenAI's o3 page says it is succeeded by, and
+  `text-davinci-002` under `gpt-3.5-turbo-instruct`, the replacement OpenAI's
+  deprecations page lists.
 
 ## 0.2.12 — 2026-11-23
 
