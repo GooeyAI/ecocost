@@ -1768,6 +1768,9 @@ models:
     - ids: [text-davinci-003]
       note: "OpenAI's deprecations page lists gpt-3.5-turbo-instruct as the replacement for text-davinci-003 (same legacy Completions endpoint; shut down 2024-01-04). OpenAI published no size for text-davinci-003 and EcoLogits has no entry for it as of 2026-11-28."
       source: https://developers.openai.com/api/docs/deprecations
+    - ids: [text-davinci-002]
+      note: "OpenAI's deprecations page lists gpt-3.5-turbo-instruct as the replacement for text-davinci-002 (same legacy Completions endpoint; notice 2023-07-06, shut down 2024-01-04). OpenAI published no size for text-davinci-002 and EcoLogits has no entry for it, on main or in any release tag from 0.8.0 to 0.12.0 (checked 2026-11-29)."
+      source: https://developers.openai.com/api/docs/deprecations
     active_params_b:
       value: 37
       unit: B
@@ -2903,6 +2906,56 @@ models:
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
       - resource: https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-lite
       - resource: https://ai.google.dev/gemini-api/docs/changelog
+  gemini-2.0-flash:
+    label: Gemini 2.0 Flash
+    creator: Google
+    total_params_b: 440
+    open_weights: false
+    aliases:
+    - gemini-2.0-flash-001
+    - google/gemini-2.0-flash-001
+    active_params_b:
+      value: 76
+      unit: B
+      tier: 2
+      min: 44
+      max: 132
+      source: https://raw.githubusercontent.com/genai-impact/ecologits/0.11.1/ecologits/data/models.json
+      note: "Undisclosed. EcoLogits 0.11.1 (2026-07-07), the last release to list this model, has gemini-2.0-flash and gemini-2.0-flash-001 entries with the same estimate: MoE 440B total, 44-132B active, flagged model-arch-not-released and model-arch-multimodal. Both entries are absent from 0.11.2 on; Google shut the model down on 2026-06-01. Point = geometric mean of that range. Tier 2: a published estimate, not a disclosure. gemini-2.0-flash-001 is the only non-experimental version Google's model page lists besides gemini-2.0-flash: Google's changelog (2025-02-05) calls it 'a generally available (GA) version of Gemini 2.0 Flash', and its deprecations page gives both ids the same release and shutdown dates."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-11-29'}
+      verified: []
+      status: draft
+      stale_after: '2027-05-29'
+      sources:
+      - resource: https://raw.githubusercontent.com/genai-impact/ecologits/0.11.1/ecologits/data/models.json
+      - resource: https://ai.google.dev/gemini-api/docs/changelog
+      - resource: https://ai.google.dev/gemini-api/docs/deprecations
+      - resource: https://ai.google.dev/gemini-api/docs/models/gemini-2.0-flash
+  gemini-2.0-flash-lite:
+    label: Gemini 2.0 Flash-Lite
+    creator: Google
+    open_weights: false
+    aliases:
+    - gemini-2.0-flash-lite-001
+    - google/gemini-2.0-flash-lite
+    active_params_b:
+      value: 15
+      unit: B
+      tier: 2
+      min: 8
+      max: 28
+      source: https://raw.githubusercontent.com/genai-impact/ecologits/0.11.1/ecologits/data/models.json
+      note: "Undisclosed. EcoLogits 0.11.1 (2026-07-07), the last release to list this model, has gemini-2.0-flash-lite and gemini-2.0-flash-lite-001 entries with the same estimate: dense, 8-28B, flagged model-arch-not-released and model-arch-multimodal. Both entries are absent from 0.11.2 on; Google shut the model down on 2026-06-01. Point = geometric mean of that range (14.97B, rounded). Tier 2: a published estimate, not a disclosure. Google's changelog (2025-02-25) calls gemini-2.0-flash-lite 'a generally available (GA) version of Gemini 2.0 Flash-Lite', and its deprecations page gives gemini-2.0-flash-lite and gemini-2.0-flash-lite-001 the same release and shutdown dates."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-11-29'}
+      verified: []
+      status: draft
+      stale_after: '2027-05-29'
+      sources:
+      - resource: https://raw.githubusercontent.com/genai-impact/ecologits/0.11.1/ecologits/data/models.json
+      - resource: https://ai.google.dev/gemini-api/docs/changelog
+      - resource: https://ai.google.dev/gemini-api/docs/deprecations
   gemini-3.1-pro-preview:
     label: Gemini 3.1 Pro
     creator: Google
@@ -3024,6 +3077,9 @@ models:
     - ids: [gpt-5-chat-latest]
       note: "OpenAI: 'GPT-5 Chat points to the GPT-5 snapshot previously used in ChatGPT'; that it differs from gpt-5-2025-08-07 is inferred. EcoLogits gives it the same figures as gpt-5."
       source: https://developers.openai.com/api/docs/models/gpt-5-chat-latest
+    - ids: [o3-2025-04-16, o3]
+      note: "OpenAI's o3 model page: 'o3 is succeeded by GPT-5.' o3-2025-04-16 is the only snapshot it lists for o3. OpenAI publishes no size for o3 and EcoLogits has no entry for it, on main or in any release tag from 0.8.0 to 0.12.0 (checked 2026-11-29). Deprecated; OpenAI's deprecations page gives 2026-12-11 as the shutdown date."
+      source: https://developers.openai.com/api/docs/models/o3
     active_params_b:
       value: 50
       min: 30
@@ -3041,6 +3097,8 @@ models:
       stale_after: '2027-03-31'
       sources:
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      - resource: https://developers.openai.com/api/docs/models/o3
+      - resource: https://developers.openai.com/api/docs/deprecations
   gpt-5.1:
     label: GPT-5.1
     creator: OpenAI
