@@ -23,6 +23,15 @@
   under `gpt-5`, which OpenAI's o3 page says it is succeeded by, and
   `text-davinci-002` under `gpt-3.5-turbo-instruct`, the replacement OpenAI's
   deprecations page lists.
+- Add retired Gemini 1.x models, all tier 2 from the estimates in EcoLogits
+  0.7.3, the last release to list them: Gemini 1.5 Pro (`gemini-1.5-pro`):
+  110B active (MoE, 440B total; 55-220B); Gemini 1.5 Flash
+  (`gemini-1.5-flash`, `gemini-1.5-flash-002`, `gemini-1.5-flash-latest`),
+  Gemini 1.0 Pro (`gemini-1.0-pro`) and Gemini 1.0 Pro Vision
+  (`gemini-1.0-pro-vision`): 37B each (dense; 20-70B).
+- Add retired `code-davinci-002` (Codex) as a proxy of
+  `gpt-3.5-turbo-instruct`, the replacement OpenAI's deprecations page lists
+  for it.
 
 ## 0.2.12 — 2026-11-23
 
