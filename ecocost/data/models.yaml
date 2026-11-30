@@ -1771,6 +1771,9 @@ models:
     - ids: [text-davinci-002]
       note: "OpenAI's deprecations page lists gpt-3.5-turbo-instruct as the replacement for text-davinci-002 (same legacy Completions endpoint; notice 2023-07-06, shut down 2024-01-04). OpenAI published no size for text-davinci-002 and EcoLogits has no entry for it, on main or in any release tag from 0.8.0 to 0.12.0 (checked 2026-11-29)."
       source: https://developers.openai.com/api/docs/deprecations
+    - ids: [code-davinci-002]
+      note: "OpenAI's deprecations page lists gpt-3.5-turbo-instruct as the replacement for code-davinci-002 (base GPT models; notice 2023-07-06, shut down 2024-01-04); an earlier row for code-davinci-002 as one of the Codex models (shut down 2023-03-23) lists gpt-4o. OpenAI published no size for code-davinci-002 and EcoLogits has no entry for it, on main or in any release tag from 0.1.0 to 0.12.0 (checked 2026-11-30)."
+      source: https://developers.openai.com/api/docs/deprecations
     active_params_b:
       value: 37
       unit: B
@@ -2956,6 +2959,91 @@ models:
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/0.11.1/ecologits/data/models.json
       - resource: https://ai.google.dev/gemini-api/docs/changelog
       - resource: https://ai.google.dev/gemini-api/docs/deprecations
+  gemini-1.5-pro:
+    label: Gemini 1.5 Pro
+    creator: Google
+    total_params_b: 440
+    open_weights: false
+    active_params_b:
+      value: 110
+      unit: B
+      tier: 2
+      min: 55
+      max: 220
+      source: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3226-L3247
+      note: "Undisclosed. EcoLogits 0.7.3 (2025-07-15), the last release to list this model, estimates gemini-1.5-pro as MoE 440B total, 55-220B active, flagged model-arch-not-released and model-arch-multimodal; earlier releases from 0.2.0 give the same figures. The entry is absent from 0.8.0 on. Point = geometric mean of that range. Tier 2: a published estimate, not a disclosure. Google's Gemini API changelog lists gemini-1.5-pro as shut down on 2025-09-29."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-11-30'}
+      verified: []
+      status: draft
+      stale_after: '2027-05-30'
+      sources:
+      - resource: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3226-L3247
+      - resource: https://ai.google.dev/gemini-api/docs/changelog
+  gemini-1.5-flash:
+    label: Gemini 1.5 Flash
+    creator: Google
+    open_weights: false
+    aliases:
+    - gemini-1.5-flash-002
+    - gemini-1.5-flash-latest
+    active_params_b:
+      value: 37
+      unit: B
+      tier: 2
+      min: 20
+      max: 70
+      source: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3292-L3348
+      note: "Undisclosed. EcoLogits 0.7.3 (2025-07-15), the last release to list this model, has gemini-1.5-flash, gemini-1.5-flash-001 and gemini-1.5-flash-002 entries with the same estimate: dense, 20-70B, flagged model-arch-not-released and model-arch-multimodal; earlier releases from 0.2.0 give gemini-1.5-flash the same range. All three entries are absent from 0.8.0 on. Point = geometric mean of that range (37.4B, rounded). Tier 2: a published estimate, not a disclosure. Google's Gemini API changelog (2024-11-21): 'Updated the gemini-1.5-flash-latest and gemini-1.5-flash model aliases to use gemini-1.5-flash-002'; it lists gemini-1.5-flash as shut down on 2025-09-29. This record stands for the -002 weights; gemini-1.5-flash-001, an earlier snapshot, is not mapped."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-11-30'}
+      verified: []
+      status: draft
+      stale_after: '2027-05-30'
+      sources:
+      - resource: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3292-L3348
+      - resource: https://ai.google.dev/gemini-api/docs/changelog
+  gemini-1.0-pro:
+    label: Gemini 1.0 Pro
+    creator: Google
+    open_weights: false
+    active_params_b:
+      value: 37
+      unit: B
+      tier: 2
+      min: 20
+      max: 70
+      source: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3134-L3151
+      note: "Undisclosed. EcoLogits 0.7.3 (2025-07-15), the last release to list this model, estimates gemini-1.0-pro as dense, 20-70B, flagged model-arch-not-released; earlier releases from 0.2.0 give the same range. The entry is absent from 0.8.0 on. Point = geometric mean of that range (37.4B, rounded). Tier 2: a published estimate, not a disclosure. Google's Gemini API changelog (2025-02-18): 'Gemini 1.0 Pro is no longer supported.'"
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-11-30'}
+      verified: []
+      status: draft
+      stale_after: '2027-05-30'
+      sources:
+      - resource: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3134-L3151
+      - resource: https://ai.google.dev/gemini-api/docs/changelog
+  gemini-1.0-pro-vision:
+    label: Gemini 1.0 Pro Vision
+    creator: Google
+    open_weights: false
+    active_params_b:
+      value: 37
+      unit: B
+      tier: 2
+      min: 20
+      max: 70
+      source: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3188-L3206
+      note: "Undisclosed. EcoLogits 0.7.3 (2025-07-15), the last release to list this model, estimates gemini-1.0-pro-vision as dense, 20-70B, flagged model-arch-not-released and model-arch-multimodal. The entry is absent from 0.8.0 on. Point = geometric mean of that range (37.4B, rounded). Tier 2: a published estimate, not a disclosure. Its own record, not an alias of gemini-1.0-pro: EcoLogits lists the two separately, Google's Gemini API changelog retires them separately (1.0 Pro Vision deprecated 2024-06-12 and removed 2024-07-12; 1.0 Pro 'no longer supported' 2025-02-18), and Vertex AI's retired-models table lists gemini-1.0-pro-vision-001 apart from gemini-1.0-pro-001 and -002."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-11-30'}
+      verified: []
+      status: draft
+      stale_after: '2027-05-30'
+      sources:
+      - resource: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3188-L3206
+      - resource: https://ai.google.dev/gemini-api/docs/changelog
+      - resource: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions
   gemini-3.1-pro-preview:
     label: Gemini 3.1 Pro
     creator: Google
