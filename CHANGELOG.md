@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Add more retired models as proxies of the model their vendor lists as the
+  replacement: `text-curie-001` under `gpt-3.5-turbo-instruct` (OpenAI's
+  deprecations page), and PaLM 2 `text-bison` and `chat-bison` under
+  `gemini-2.5-flash-lite` (Google's Vertex AI model-versions page).
+
 ## 0.2.13 — 2026-11-30
 
 Data-only release; method version unchanged (0.3.0). It adds seven models,
