@@ -1774,6 +1774,9 @@ models:
     - ids: [code-davinci-002]
       note: "OpenAI's deprecations page lists gpt-3.5-turbo-instruct as the replacement for code-davinci-002 (base GPT models; notice 2023-07-06, shut down 2024-01-04); an earlier row for code-davinci-002 as one of the Codex models (shut down 2023-03-23) lists gpt-4o. OpenAI published no size for code-davinci-002 and EcoLogits has no entry for it, on main or in any release tag from 0.1.0 to 0.12.0 (checked 2026-11-30)."
       source: https://developers.openai.com/api/docs/deprecations
+    - ids: [text-curie-001]
+      note: "OpenAI's deprecations page lists gpt-3.5-turbo-instruct as the replacement for text-curie-001 (same legacy Completions endpoint; notice 2023-07-06, shut down 2024-01-04) at a historical price of $2.00 per 1M tokens, against $1.50 input / $2.00 output for gpt-3.5-turbo-instruct. OpenAI published no size for text-curie-001 and EcoLogits has no entry for it, on main or in any release tag from 0.1.0 to 0.12.0 (checked 2026-12-01)."
+      source: https://developers.openai.com/api/docs/deprecations
     active_params_b:
       value: 37
       unit: B
@@ -2892,6 +2895,13 @@ models:
     aliases:
     - google/gemini-2.5-flash-lite
     - gemini/gemini-2.5-flash-lite
+    proxies:
+    - ids: [text-bison]
+      note: "Google's Vertex AI model-versions page lists text-bison (PaLM 2 for Text; released May 2023, retired 2025-04-21) with gemini-2.5-flash-lite as its recommended upgrade. Google gives no size for the served model: the PaLM 2 technical report says 'details of model size and architecture are withheld', and Epoch AI lists PaLM-2 Bison with no parameter count. EcoLogits has no entry for it, on main or in any release tag from 0.1.0 to 0.12.0 (checked 2026-12-01). Google has changed the recommended upgrade over time (its 2024 PaLM-to-Gemini migration guide used gemini-1.0-pro in its code examples; the same page listed gemini-2.0-flash-lite in January 2026)."
+      source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+    - ids: [chat-bison]
+      note: "Google's Vertex AI model-versions page lists chat-bison (PaLM 2 for Chat; released May 2023, retired 2025-04-21) with gemini-2.5-flash-lite as its recommended upgrade. Google gives no size for the served model: the PaLM 2 technical report says 'details of model size and architecture are withheld', and Epoch AI lists PaLM-2 Bison with no parameter count. EcoLogits has no entry for it, on main or in any release tag from 0.1.0 to 0.12.0 (checked 2026-12-01). Google has changed the recommended upgrade over time (its 2024 PaLM-to-Gemini migration guide used gemini-1.0-pro in its code examples; the same page listed gemini-2.0-flash-lite in January 2026)."
+      source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
     active_params_b:
       value: 15
       unit: B
@@ -2909,6 +2919,7 @@ models:
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
       - resource: https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash-lite
       - resource: https://ai.google.dev/gemini-api/docs/changelog
+      - resource: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
   gemini-2.0-flash:
     label: Gemini 2.0 Flash
     creator: Google
