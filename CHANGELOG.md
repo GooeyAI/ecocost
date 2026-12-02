@@ -6,6 +6,17 @@
   replacement: `text-curie-001` under `gpt-3.5-turbo-instruct` (OpenAI's
   deprecations page), and PaLM 2 `text-bison` and `chat-bison` under
   `gemini-2.5-flash-lite` (Google's Vertex AI model-versions page).
+- Add Amazon Ergo 1.0 (`ergo`; Bedrock `amazon.ergo-1.0`,
+  `us.amazon.ergo-1.0`, `global.amazon.ergo-1.0`; `amazon/ergo-1.0`; and
+  Amazon's MXFP4, MXFP8 and BF16 weights repos):
+  55B active (MoE, 1.1T total), from Amazon's model card (tier 1).
+- Add Cohere Command A+ (`command-a-plus-05-2026`, `cohere/command-a-plus`,
+  and Cohere's bf16, fp8 and w4a4 weights repos): 25B active (MoE, 218B
+  total), from Cohere's model card (tier 1).
+- Add the Gemini Live API native-audio preview
+  (`gemini-live-2.5-flash-preview-native-audio-09-2025`) as a proxy of
+  `gemini-2.5-flash`, which Google names it after ("Gemini 2.5 Flash with Live
+  API Native Audio", Vertex AI release notes).
 
 ## 0.2.13 — 2026-11-30
 

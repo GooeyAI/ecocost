@@ -766,6 +766,32 @@ models:
       - resource: https://mistral.ai/news/mixtral-of-experts
       - resource: https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1
       - resource: https://fireworks.ai/models/fireworks/mixtral-8x7b-instruct
+  command-a-plus-05-2026:
+    label: Command A+
+    creator: Cohere
+    open_weights: true
+    total_params_b: 218
+    aliases:
+    - cohere/command-a-plus
+    - CohereLabs/command-a-plus-05-2026-bf16
+    - CohereLabs/command-a-plus-05-2026-fp8
+    - CohereLabs/command-a-plus-05-2026-w4a4
+    active_params_b:
+      value: 25
+      unit: B
+      tier: 1
+      source: https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16
+      note: "Sparse MoE, 128 experts with 8 active per token plus one shared expert; 25B active, 218B total per Cohere's model card. Text and image input. The bf16 repo's safetensors count is 218.75B. The fp8 repo is Cohere's FP8 quantisation of the same checkpoint; w4a4 is Cohere's NVFP4 quantisation of the MoE experts, tuned with quantization-aware distillation (both count 218.75B)."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-02'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-02'
+      sources:
+      - resource: https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16
+      - resource: https://huggingface.co/CohereLabs/command-a-plus-05-2026-fp8
+      - resource: https://huggingface.co/CohereLabs/command-a-plus-05-2026-w4a4
+      - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
   sarvam-105b:
     label: Sarvam 105B
     creator: Sarvam AI
@@ -1488,6 +1514,32 @@ models:
       sources:
       - resource: https://thinkingmachines.ai/model-card/inkling-2-mini/
       - resource: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+  ergo:
+    label: Ergo 1.0
+    creator: Amazon
+    open_weights: true
+    total_params_b: 1100
+    aliases:
+    - amazon.ergo-1.0                    # Amazon Bedrock model id
+    - us.amazon.ergo-1.0                 # Bedrock US Geo cross-Region inference profile
+    - global.amazon.ergo-1.0             # Bedrock Global cross-Region inference profile
+    - amazon/ergo-1.0
+    - Amazon-FMR/Ergo
+    - Amazon-FMR/Ergo-mxfp8
+    - Amazon-FMR/Ergo-bf16
+    active_params_b:
+      value: 55
+      unit: B
+      tier: 1
+      source: https://huggingface.co/Amazon-FMR/Ergo
+      note: "MoE, 8 of 256 routed experts + 1 shared; card: '1.1T total, 55B active per token'. Same checkpoint in MXFP4 (Amazon-FMR/Ergo), MXFP8 and BF16 repos; the MXFP4 repo counts 1,105.6B."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-02'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-02'
+      sources:
+      - resource: https://huggingface.co/Amazon-FMR/Ergo
   minimax-m3:
     label: MiniMax M3
     creator: MiniMax
@@ -2871,6 +2923,9 @@ models:
     - ids: [gemini-2.5-flash-preview-04-17]
       note: "Google's Gemini API changelog: gemini-2.5-flash-preview-04-17 was 'a Gemini preview model optimized for price-performance and adaptive thinking' (2025-04-17); on 2025-06-17 Google released gemini-2.5-flash, 'our first stable 2.5 Flash model', and said the 04-17 preview 'will be deprecated on July 15, 2025'. A preview replaced by the stable release, not documented as the same weights; no estimate of its own."
       source: https://ai.google.dev/gemini-api/docs/changelog
+    - ids: [gemini-live-2.5-flash-preview-native-audio-09-2025]
+      note: "Google's Vertex AI release notes (2025-09-23): 'Gemini 2.5 Flash with Live API Native Audio (gemini-live-2.5-flash-preview-native-audio-09-2025) is available in Preview. A single, unified model processes audio input and generates audio output directly'. Google names it a Gemini 2.5 Flash model but does not say it shares gemini-2.5-flash's weights; it was followed by the GA gemini-live-2.5-flash-native-audio (2025-12-12), which is not listed. No size or estimate of its own (EcoLogits has no entry as of 2026-12-02)."
+      source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes
     active_params_b:
       value: 76
       unit: B
@@ -2888,6 +2943,7 @@ models:
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
       - resource: https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash
       - resource: https://ai.google.dev/gemini-api/docs/changelog
+      - resource: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes
   gemini-2.5-flash-lite:
     label: Gemini 2.5 Flash-Lite
     creator: Google
