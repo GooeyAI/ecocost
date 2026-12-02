@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.14 — 2026-12-02
+
+Data-only release; method version unchanged (0.3.0). It adds two models and
+four ids of retired models as proxies; every id that resolved in 0.2.13 gives
+the same numbers.
 
 - Add more retired models as proxies of the model their vendor lists as the
   replacement: `text-curie-001` under `gpt-3.5-turbo-instruct` (OpenAI's
