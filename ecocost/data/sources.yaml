@@ -158,6 +158,9 @@ sources:
       - docs.cloud.google.com
       - alibabacloud.com
       - qwencloud.com
+      - z.ai
+      - minimax.io
+      - github.com/MiniMax-AI
       - fireworks.ai
       - console.groq.com
       - modal.com
