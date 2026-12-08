@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Add Qwen4 35B-A3B (`qwen4-35b-a3b`, `qwen/qwen4-35b-a3b`,
+  `tensorx/qwen4-35b-a3b`, and Qwen's FP8 weights repo): 3B active (MoE, 35B
+  total), from Qwen's model card (tier 1).
+- Add MiniMax M4 (`minimax-m4`, API id `MiniMax-M4`; `minimax/minimax-m4`):
+  66B active (MoE, 2.74T total), from MiniMax's release post (tier 1). Weights
+  are promised but not yet published.
+- Add Z.ai GLM-5.4 (`glm-5.4`, `zai/glm-5.4`, `z-ai/glm-5.4`, `zai-glm-5-4`):
+  40B active (MoE, 744B total), carried over from the GLM-5 model card, which
+  Z.ai's release post names as its base (tier 2). GLM-5.4 runs 28 of its 78
+  layers twice per token, so this likely understates its compute.
+- Add `gemini-1.5-pro-preview-0409` as a proxy of `gemini-1.5-pro`, which
+  Google's Vertex AI release notes name it a Preview of.
+- Add `openai-o1-prod-eastus2-1`, an Azure OpenAI deployment name, as an alias
+  of `o1`.
+
 ## 0.2.14 — 2026-12-02
 
 Data-only release; method version unchanged (0.3.0). It adds two models and

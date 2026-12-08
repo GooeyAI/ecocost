@@ -318,6 +318,30 @@ models:
       sources:
       - resource: https://www.alibabacloud.com/blog/alibaba-unveils-qwen4-max-new-ai-teammate-for-work-creativity-and-discovery_603783
       - resource: https://www.alibabacloud.com/help/en/model-studio/qwen4-max
+  qwen4-35b-a3b:
+    label: Qwen4 35B-A3B
+    creator: Qwen
+    open_weights: true
+    total_params_b: 35
+    aliases:
+    - qwen/qwen4-35b-a3b        # the weights repo (Qwen/Qwen4-35B-A3B) and OpenRouter's id
+    - Qwen/Qwen4-35B-A3B-FP8    # Qwen's FP8 quantisation of the same checkpoint
+    - tensorx/qwen4-35b-a3b     # Requesty's endpoint id for TensorX's serving (BF16)
+    active_params_b:
+      value: 3
+      unit: B
+      tier: 1
+      source: https://huggingface.co/Qwen/Qwen4-35B-A3B
+      note: "MoE. The card: 'Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP'; 256 experts, 8 routed + 1 shared active per token; text, image and video input. The repo's safetensors metadata counts 56,823,261,843 parameters, which includes the n-gram embedding table, the MTP module and the vision encoder. Qwen Cloud serves it as qwen4-35b-a3b; its model page says 'a total of 35 billion parameters—of which approximately 3 billion are activated per step'. Qwen/Qwen4-35B-A3B-FP8 is Qwen's FP8 quantisation of the same checkpoint."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-08'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-08'
+      sources:
+      - resource: https://huggingface.co/Qwen/Qwen4-35B-A3B
+      - resource: https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
+      - resource: https://www.qwencloud.com/models/qwen4-35b-a3b
   qwen3.7-plus:
     label: Qwen3.7 Plus
     creator: Qwen
@@ -387,6 +411,33 @@ models:
       - resource: https://arxiv.org/html/2511.21631#S2
       - resource: https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct
       - resource: https://fireworks.ai/models/fireworks/qwen3-vl-235b-a22b-instruct
+  glm-5.4:
+    label: GLM-5.4
+    creator: Z.ai
+    open_weights: false
+    total_params_b: 744
+    aliases:
+    - zai/glm-5.4      # Vercel AI Gateway id
+    - z-ai/glm-5.4     # OpenRouter id
+    - zai-glm-5-4      # Mistral Cloud id
+    active_params_b:
+      value: 40
+      unit: B
+      tier: 2
+      source: https://huggingface.co/zai-org/GLM-5
+      note: "Z.ai's release post (https://z.ai/blog/glm-5.4) states no active count, and the weights are not published: 'We plan to open-source the model weights responsibly after completing necessary safety hardening.' It says 'GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations', 'at the 750B scale', giving 'a deeper network without increasing the parameter count'. GLM-5 card: 744B total, 40B active, carried over at tier 2; total_params_b is the card's count. The 40B counts distinct active parameters: GLM-5's config.json has 78 layers, and the 28 looped layers run twice per token, so about 40B x (1 + 28/78) = 54B parameters are applied per token and this record likely understates compute. The loop's per-token gates and the vision stack are unstated and not counted. Mistral's launch page lists '750B Active Parameters', which is the total scale, not an active count."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-08'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-08'
+      sources:
+      - resource: https://z.ai/blog/glm-5.4
+      - resource: https://docs.z.ai/guides/llm/glm-5.4
+      - resource: https://huggingface.co/zai-org/GLM-5
+      - resource: https://huggingface.co/zai-org/GLM-5/blob/main/config.json
+      - resource: https://vercel.com/ai-gateway/models/zai/glm-5.4
+      - resource: https://mistral.ai/news/glm-5-4
   glm-5.3:
     label: GLM-5.3
     creator: Z.ai
@@ -1540,6 +1591,28 @@ models:
       stale_after: '2027-06-02'
       sources:
       - resource: https://huggingface.co/Amazon-FMR/Ergo
+  minimax-m4:
+    label: MiniMax M4
+    creator: MiniMax
+    open_weights: false
+    total_params_b: 2740
+    aliases:
+    - minimax/minimax-m4
+    active_params_b:
+      value: 66
+      unit: B
+      tier: 1
+      source: https://www.minimax.io/blog/m4
+      note: "MiniMax's release post (2026-12-04): 'Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token'. MoE per MiniMax's repo README ('Mixture-of-Experts (MoE) model with 2.74T total parameters, 66B active parameters per token'). API id MiniMax-M4. Weights promised, not yet published: 'we will continue to open-source the model weights. We hope to complete this within the next few weeks'."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-08'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-08'
+      sources:
+      - resource: https://www.minimax.io/blog/m4
+      - resource: https://platform.minimax.io/docs/guides/text-generation
+      - resource: https://github.com/MiniMax-AI/MiniMax-M4
   minimax-m3:
     label: MiniMax M3
     creator: MiniMax
@@ -1874,6 +1947,7 @@ models:
     open_weights: false
     aliases:
     - o1-2024-12-17
+    - openai-o1-prod-eastus2-1  # an Azure OpenAI deployment name
     proxies:
     - ids: [o1-preview, o1-preview-2024-09-12]
       note: "OpenAI lists o1-preview and o1-preview-2024-09-12 among the snapshots and aliases for o1, and its o1-preview page calls it a 'Research preview of the o1 series'; a preview later replaced by the release, so not the same weights. No estimate of o1-preview itself."
@@ -3031,6 +3105,10 @@ models:
     creator: Google
     total_params_b: 440
     open_weights: false
+    proxies:
+    - ids: [gemini-1.5-pro-preview-0409]
+      note: "Google's Vertex AI release notes (2024-04-09): 'Gemini 1.5 Pro (gemini-1.5-pro-preview-0409) is available in Preview'; the same page lists Gemini 1.5 Pro (gemini-1.5-pro-001) as Generally Available on 2024-05-24. A separate pre-release version of the same named model, so presumably not the same weights (inferred; Google does not say). No published size for the preview, and no EcoLogits release (0.1.0 to 0.12.0) lists it."
+      source: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#April_09_2024
     active_params_b:
       value: 110
       unit: B
@@ -3045,6 +3123,7 @@ models:
       status: draft
       stale_after: '2027-05-30'
       sources:
+      - resource: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes#April_09_2024
       - resource: https://github.com/genai-impact/ecologits/blob/0.7.3/ecologits/data/models.json#L3226-L3247
       - resource: https://ai.google.dev/gemini-api/docs/changelog
   gemini-1.5-flash:
