@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.15 — 2026-12-08
+
+Data-only release; method version unchanged (0.3.0). It adds three models,
+one retired preview as a proxy and one alias; every id that resolved in
+0.2.14 gives the same numbers.
 
 - Add Qwen4 35B-A3B (`qwen4-35b-a3b`, `qwen/qwen4-35b-a3b`,
   `tensorx/qwen4-35b-a3b`, and Qwen's FP8 weights repo): 3B active (MoE, 35B
