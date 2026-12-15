@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.16 — 2026-12-15
+
+Data-only release; method version unchanged (0.3.0). It adds GPT-6.3 Astra as
+a proxy, sizes six models from EcoLogits and moves one alias. Estimates drop
+for GPT-6.2 Astra, GPT-6.1 Terra, Claude Fable 5.2, Gemini 4 Argon and Gemini 4
+Carbon, and rise for `mistral-large-latest`; the range narrows for GPT-6.2 Sol.
+Every other id that resolved in 0.2.15 gives the same numbers.
 
 - Add GPT-6.3 Astra (`gpt-6.3-astra`, `openai/gpt-6.3-astra`) as a proxy of
   `gpt-6.2-astra`. OpenAI publishes no size for it; the tie is inferred from
