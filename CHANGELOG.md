@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Add GPT-6.3 Astra (`gpt-6.3-astra`, `openai/gpt-6.3-astra`) as a proxy of
+  `gpt-6.2-astra`. OpenAI publishes no size for it; the tie is inferred from
+  the two being consecutive models in the same line.
+- GPT-6.2 Astra (`gpt-6.2-astra`, `openai/gpt-6.2-astra`) gets its own record:
+  219B active (120-400B; MoE, 1200B total), from EcoLogits (tier 2). It was a
+  proxy of `gpt-6-astra`, so its estimate drops by about 20%. This corrects a
+  mapping, not the model's energy use.
+- GPT-6.2 Sol (`gpt-6.2-sol`, `openai/gpt-6.2-sol`) gets its own record: 65B
+  active (38-112B; MoE, 375B total), from EcoLogits (tier 2). It was a proxy of
+  `gpt-6.1-sol`; its point estimate is unchanged and its range narrows.
+- GPT-6.1 Terra (`gpt-6.1-terra`, `openai/gpt-6.1-terra`): 34B active
+  (18.75-62.5B; MoE, 187.5B total), from EcoLogits (tier 2), replacing a
+  tier-3 55B derived from GPT-5.6 Terra. Its estimate drops by about 38%. This
+  updates the size used, not the model's energy use.
+
 ## 0.2.15 — 2026-12-08
 
 Data-only release; method version unchanged (0.3.0). It adds three models,
