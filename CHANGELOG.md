@@ -16,6 +16,23 @@
   (18.75-62.5B; MoE, 187.5B total), from EcoLogits (tier 2), replacing a
   tier-3 55B derived from GPT-5.6 Terra. Its estimate drops by about 38%. This
   updates the size used, not the model's energy use.
+- Claude Fable 5.2 (`claude-fable-5-2`, `anthropic/claude-fable-5.2`) gets its
+  own record: 185B active (107.2-320B; MoE, 1072B total), from EcoLogits
+  (tier 2). `claude-fable-5-2` was a proxy of `claude-fable-5-1`, so its
+  estimate drops by about 20%. This corrects a mapping, not the model's energy use.
+- Gemini 4 Argon (`gemini-4-argon`, `google/gemini-4-argon`,
+  `gemini/gemini-4-argon`): 219B active (120-400B; MoE, 1200B total), from
+  EcoLogits (tier 2), replacing a tier-3 268B derived from earlier Gemini Pro
+  models. Its estimate drops by about 18%. This updates the size used, not the
+  model's energy use.
+- Gemini 4 Carbon (`gemini-4-carbon`, `google/gemini-4-carbon`, and now
+  `gemini/gemini-4-carbon`) gets its own record with the same EcoLogits figures
+  as Argon (tier 2). It was a proxy of `gemini-4-argon`, so its estimate also
+  drops by about 18%.
+- `mistral-large-latest` now resolves to Mistral Large 4 (`mistral-large-4`)
+  instead of Mistral Large 3, following Mistral's docs, which moved the
+  pointer. Its estimate rises by about 27%. This corrects a mapping, not
+  either model's energy use.
 
 ## 0.2.15 — 2026-12-08
 

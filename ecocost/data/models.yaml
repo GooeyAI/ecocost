@@ -640,6 +640,7 @@ models:
     total_params_b: 1050
     aliases:
     - mistral-large-4-0
+    - mistral-large-latest  # Mistral's pointer; its docs list it with mistral-large-4-0 (checked 2026-12-15)
     - mistral/mistral-large-4
     - mistral/mistral-large-4-0
     - mistralai/mistral-large-4-1t-a52b
@@ -648,7 +649,7 @@ models:
       unit: B
       tier: 1
       source: https://docs.mistral.ai/models/mistral-large-4
-      note: "Public preview, granular MoE: 52B active and 1.05T total per the model card, corroborated by the launch announcement. The research index says 49B, which the Hugging Face card explains as the active count without embeddings and output layers; use the 52B total active count. The separately reported 1.6B vision encoder is not added to text-token FLOPs. The weights are published on Hugging Face as mistralai/Mistral-Large-4-1T-A52B (https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B), whose card says the model is served on the Mistral API as mistral-large-4 and gives the same size (1T total, 49B active, 52B including embeddings and output layers); hence open_weights true (checked 2026-11-04). No measured inference energy is published."
+      note: "Granular MoE: 52B active and 1.05T total per the model card, corroborated by the launch announcement. The research index says 49B, which the Hugging Face card explains as the active count without embeddings and output layers; use the 52B total active count. The separately reported 1.6B vision encoder is not added to text-token FLOPs. The weights are published on Hugging Face as mistralai/Mistral-Large-4-1T-A52B (https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B), whose card says the model is served on the Mistral API as mistral-large-4 and gives the same size (1T total, 49B active, 52B including embeddings and output layers); hence open_weights true (checked 2026-11-04). No measured inference energy is published."
     provenance:
       generated: {by: 'agent:codex-research', at: '2026-10-08'}
       verified: []
@@ -664,14 +665,12 @@ models:
     creator: Mistral
     open_weights: true
     total_params_b: 675
-    aliases:
-    - mistral-large-latest  # Mistral's pointer; its Large 3 card lists it with mistral-large-2512
     active_params_b:
       value: 41
       unit: B
       tier: 1
       source: https://docs.mistral.ai/models/mistral-large-3-25-12
-      note: 'Granular MoE. Note: EcoLogits wrongly lists this as dense 123B (the Large 2 figure).'
+      note: Granular MoE, 675B total. EcoLogits (checked 2026-12-15) lists the same figures.
     provenance:
       generated: *id001
       verified:
@@ -2530,6 +2529,29 @@ models:
       sources:
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
       - resource: https://platform.claude.com/docs/en/models/haiku-5-5/overview
+  claude-fable-5-2:
+    label: Claude Fable 5.2
+    creator: Anthropic
+    total_params_b: 1072
+    open_weights: false
+    aliases:
+    - anthropic/claude-fable-5.2
+    active_params_b:
+      value: 185
+      unit: B
+      tier: 2
+      min: 107.2
+      max: 320
+      source: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      note: "Undisclosed. EcoLogits (checked 2026-12-15) estimates MoE 1072B total and 107.2-320B active, flagged model-arch-not-released and model-arch-multimodal. Point is the rounded geometric mean (185.21B). Tier 2: a published estimate, not an Anthropic disclosure. Previously a proxy of claude-fable-5-1, made before EcoLogits listed this model."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-15'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-15'
+      sources:
+      - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      - resource: https://platform.claude.com/docs/en/models/fable-5-2/overview
   claude-fable-5-1:
     label: Claude Fable 5.1
     creator: Anthropic
@@ -2537,10 +2559,6 @@ models:
     open_weights: false
     aliases:
     - claude-fable-5.1  # Requesty's spelling (vertex/claude-fable-5.1, anthropic/claude-fable-5.1)
-    proxies:
-    - ids: [claude-fable-5-2]
-      note: "Anthropic publishes no size for Claude Fable 5.2 (released 2026-11-09) and EcoLogits has no entry for it as of 2026-11-12. Anthropic's migration guide has a section 'Migrating to Claude Fable 5.2 from Claude Fable 5.1' and prices 5.2 at $8/$40 per MTok 'compared with $10 USD and $50 USD on Claude Fable 5.1'. Anthropic's system card calls it 'a new large language model' and gives no size. Anthropic does not say one is based on the other: the tie is inferred from the two being consecutive models in the Claude Fable line, so treat this as a rough stand-in."
-      source: https://platform.claude.com/docs/en/models/fable-5-2/migration-guide
     active_params_b:
       value: 230
       unit: B
@@ -2722,34 +2740,52 @@ models:
   gemini-4-argon:
     label: Gemini 4 Argon
     creator: Google
+    total_params_b: 1200
     open_weights: false
     aliases:
     - google/gemini-4-argon
     - gemini/gemini-4-argon
-    proxies:
-    - ids: [gemini-4-carbon, google/gemini-4-carbon]
-      note: "Google's model card: 'Gemini 4 Carbon is based on Gemini 4 Argon' and defers to the Gemini 4 Argon card for architecture; no size or estimate of Carbon itself (EcoLogits has no entry as of 2026-11-12; Epoch AI lists parameters as Unknown)."
-      source: https://deepmind.google/models/model-cards/gemini-4-carbon/
     active_params_b:
-      value: 268
+      value: 219
       unit: B
-      tier: 3
+      tier: 2
       min: 120
-      max: 600
+      max: 400
       source: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
-      note: "Undisclosed; model card: 'a large scale sparse mixture-of-experts (MoE)', 'not a modification or a fine-tune of a prior model', no size or serving hardware. No published size estimate as of 2026-10-18: EcoLogits (latest models.json commit 2026-10-14) has no Gemini 4 entry, and Epoch AI lists parameters as Unknown. Proxy from Google's previous flagship Pro-tier models in EcoLogits: gemini-3.1-pro-preview (MoE 1200B total, 120-360B active; Google's migration guide moves 3.1 Pro users to 4 Argon) and gemini-2.5-pro (MoE 2000B total, 200-600B active). Range spans both (120-600B); point = geometric mean (268). Tier 3: a proxy from sibling models, not an estimate of these weights."
+      note: "Undisclosed; model card: 'a large scale sparse mixture-of-experts (MoE)', no size. EcoLogits (checked 2026-12-15) estimates MoE 1200B total and 120-400B active, flagged model-arch-not-released and model-arch-multimodal. Point is the rounded geometric mean (219.09B). Tier 2: a published estimate, not a Google disclosure. Replaces an earlier tier-3 derivation from Google's previous Pro models (120-268-600), made before EcoLogits listed this model. Google's Gemini API docs deprecate it: from 2026-12-15 requests to gemini-4-argon 'will automatically route to' gemini-4-carbon, which has the same figures here. Kept as its own record because the weights differ."
     provenance:
-      generated: {by: 'agent:claude-coverage-routine', at: '2026-10-18'}
+      generated: {by: 'agent:claude-model-research', at: '2026-12-15'}
       verified: []
       status: draft
-      stale_after: '2027-04-18'
+      stale_after: '2027-06-15'
       sources:
-      - resource: https://deepmind.google/models/model-cards/gemini-4-argon/
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      - resource: https://deepmind.google/models/model-cards/gemini-4-argon/
       - resource: https://ai.google.dev/gemini-api/docs/models/gemini-4-argon
-      - resource: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon
-      - resource: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-argon#migration-guide
-      - resource: https://epoch.ai/models/gemini-4-argon
+  gemini-4-carbon:
+    label: Gemini 4 Carbon
+    creator: Google
+    total_params_b: 1200
+    open_weights: false
+    aliases:
+    - google/gemini-4-carbon
+    - gemini/gemini-4-carbon
+    active_params_b:
+      value: 219
+      unit: B
+      tier: 2
+      min: 120
+      max: 400
+      source: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      note: "Undisclosed; model card: 'Gemini 4 Carbon is based on Gemini 4 Argon', deferring to that card for the architecture; no size. EcoLogits (checked 2026-12-15) estimates MoE 1200B total and 120-400B active, the same as its gemini-4-argon entry, flagged model-arch-not-released and model-arch-multimodal. Point is the rounded geometric mean (219.09B). Tier 2: a published estimate, not a Google disclosure. Previously a proxy of gemini-4-argon, made before EcoLogits listed this model."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-15'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-15'
+      sources:
+      - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      - resource: https://deepmind.google/models/model-cards/gemini-4-carbon/
   gemini-4-neon:
     label: Gemini 4 Neon
     creator: Google
