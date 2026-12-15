@@ -2153,10 +2153,6 @@ models:
     label: GPT-6 Astra
     creator: OpenAI
     open_weights: false
-    proxies:
-    - ids: [gpt-6.2-astra, openai/gpt-6.2-astra]
-      note: "OpenAI publishes no size for GPT-6.2 Astra (released 2026-11-17); EcoLogits has no entry for it and Epoch AI lists its parameters as unknown (both checked 2026-11-18). OpenAI's launch post compares it with GPT-6 Astra repeatedly and says its input and output token prices are '20% lower than GPT-6 Astra's'. OpenAI does not say one is based on the other: the tie is inferred from the two being consecutive models in the GPT Astra line, so treat this as a rough stand-in."
-      source: https://openai.com/index/introducing-gpt-6-2-astra-sol/
     total_params_b: 1500
     active_params_b:
       value: 274
@@ -2173,6 +2169,57 @@ models:
       stale_after: '2027-05-19'
       sources:
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+  gpt-6.2-astra:
+    label: GPT-6.2 Astra
+    creator: OpenAI
+    open_weights: false
+    total_params_b: 1200
+    aliases:
+    - openai/gpt-6.2-astra
+    proxies:
+    - ids: [gpt-6.3-astra, openai/gpt-6.3-astra]
+      note: "OpenAI publishes no size for GPT-6.3 Astra (released 2026-12-11); EcoLogits has no entry for it and Epoch AI lists its parameters as unknown (both checked 2026-12-15). OpenAI's launch post compares it with GPT-6.2 Astra repeatedly and says its API prices per million tokens 'are unchanged from GPT-6.2 Astra'. OpenAI does not say one is based on the other: the tie is inferred from the two being consecutive models in the GPT Astra line, so treat this as a rough stand-in."
+      source: https://openai.com/index/introducing-gpt-6-3-astra/
+    active_params_b:
+      value: 219
+      unit: B
+      tier: 2
+      min: 120
+      max: 400
+      source: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      note: "Undisclosed. EcoLogits (checked 2026-12-15) estimates MoE 1200B total and 120-400B active, flagged model-arch-not-released and model-arch-multimodal. Point is the rounded geometric mean (219.09B). Tier 2: a published estimate, not an OpenAI disclosure. Previously a proxy of gpt-6-astra, made before EcoLogits listed this model."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-15'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-15'
+      sources:
+      - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      - resource: https://developers.openai.com/api/docs/models/gpt-6.2-astra
+      - resource: https://openai.com/index/introducing-gpt-6-3-astra/
+  gpt-6.2-sol:
+    label: GPT-6.2 Sol
+    creator: OpenAI
+    open_weights: false
+    total_params_b: 375
+    aliases:
+    - openai/gpt-6.2-sol
+    active_params_b:
+      value: 65
+      unit: B
+      tier: 2
+      min: 38
+      max: 112
+      source: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      note: "Undisclosed. EcoLogits (checked 2026-12-15) estimates MoE 375B total and 38-112B active, the same as its gpt-6.1-sol entry, flagged model-arch-not-released and model-arch-multimodal. Point is the rounded geometric mean (65.24B). Tier 2: a published estimate, not an OpenAI disclosure. Previously a proxy of gpt-6.1-sol, made before EcoLogits listed this model."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-15'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-15'
+      sources:
+      - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      - resource: https://developers.openai.com/api/docs/models/gpt-6.2-sol
   gpt-6.1-sol:
     label: GPT-6.1 Sol
     creator: OpenAI
@@ -2180,10 +2227,6 @@ models:
     total_params_b: 375
     aliases:
     - openai/gpt-6.1-sol
-    proxies:
-    - ids: [gpt-6.2-sol, openai/gpt-6.2-sol]
-      note: "OpenAI publishes no size for GPT-6.2 Sol and EcoLogits has no entry for it as of 2026-11-18. OpenAI's What's new page for GPT-6.2 compares it with GPT-6.1 Sol ('Compared with GPT-6.1 Sol, it lets you complete more tasks on the same paid plan'). OpenAI does not say one is based on the other: the tie is inferred from the two being consecutive Sol models, so treat this as a rough stand-in."
-      source: https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol
     active_params_b:
       value: 65
       unit: B
@@ -2205,27 +2248,25 @@ models:
     label: GPT-6.1 Terra
     creator: OpenAI
     open_weights: false
+    total_params_b: 187.5
     aliases:
     - openai/gpt-6.1-terra
     active_params_b:
-      value: 55
+      value: 34
       unit: B
-      tier: 3
-      min: 20
-      max: 112
-      source: https://developers.openai.com/api/docs/models/gpt-6.1-terra
-      note: "Undisclosed; no published estimate yet (EcoLogits models.json has no gpt-6.1-terra as of 2026-11-06). Derived from gpt-5.6-terra (45-82-150), the previous Terra model. Priced $1/$5 vs $2/$12 for gpt-5.6-terra (0.42-0.5x), which alone would scale it to ~37B; a same-size successor (82B) is equally plausible. Point = geometric mean of the two (55). Min = gpt-5.6-terra's EcoLogits min scaled by price (~20). Max = gpt-6.1-sol's EcoLogits max (112): the same-generation Sol is priced 2x ($2/$10), so Terra is taken as no larger."
+      tier: 2
+      min: 18.75
+      max: 62.5
+      source: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      note: "Undisclosed. EcoLogits (checked 2026-12-15) estimates MoE 187.5B total and 18.75-62.5B active, flagged model-arch-not-released and model-arch-multimodal. Point is the rounded geometric mean (34.23B). Tier 2: a published estimate, not an OpenAI disclosure. Replaces an earlier tier-3 derivation from gpt-5.6-terra (20-55-112), made before EcoLogits listed this model."
     provenance:
-      generated: {by: 'agent:claude-model-research', at: '2026-11-06'}
+      generated: {by: 'agent:claude-model-research', at: '2026-12-15'}
       verified: []
       status: draft
-      stale_after: '2027-05-06'
+      stale_after: '2027-06-15'
       sources:
-      - resource: https://developers.openai.com/api/docs/models/gpt-6.1-terra
-      - resource: https://developers.openai.com/api/docs/models/gpt-5.6-terra
-      - resource: https://developers.openai.com/api/docs/models/gpt-6.1-sol
-      - resource: https://developers.openai.com/api/docs/changelog
       - resource: https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json
+      - resource: https://developers.openai.com/api/docs/models/gpt-6.1-terra
   gpt-6-sol:
     label: GPT-6 Sol
     creator: OpenAI
