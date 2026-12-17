@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- GLM-5.4 (`glm-5.4`, `zai/glm-5.4`, `z-ai/glm-5.4`, `zai-glm-5-4`): 54B
+  parameters applied per token instead of 40B (tier 2). It runs 28 of the
+  GLM-5 base's 78 layers twice per token, so the 40B of distinct active
+  parameters understated its compute. Its estimate rises by about 35%. This
+  updates the size used, not the model's energy use.
+
 ## 0.2.16 — 2026-12-15
 
 Data-only release; method version unchanged (0.3.0). It adds GPT-6.3 Astra as
