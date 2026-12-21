@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.17 — 2026-12-21
+
+Data-only release; method version unchanged (0.3.0). It adds Gemini Helium as
+a proxy and updates one size: estimates rise for GLM-5.4. Every other id that
+resolved in 0.2.16 gives the same numbers.
 
 - GLM-5.4 (`glm-5.4`, `zai/glm-5.4`, `z-ai/glm-5.4`, `zai-glm-5-4`): 54B
   parameters applied per token instead of 40B (tier 2). It runs 28 of the
