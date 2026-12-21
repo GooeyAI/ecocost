@@ -7,6 +7,9 @@
   GLM-5 base's 78 layers twice per token, so the 40B of distinct active
   parameters understated its compute. Its estimate rises by about 35%. This
   updates the size used, not the model's energy use.
+- Add Gemini Helium (`gemini-helium`, `google/gemini-helium`) as a proxy of
+  `gemini-4-hydrogen`. Google publishes no size for it; its model card says it
+  is adapted from Gemini 4 Hydrogen.
 
 ## 0.2.16 — 2026-12-15
 
