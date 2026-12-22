@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Add DeepSeek V4.1 Flash 1214 (`deepseek-v4.1-flash-1214`,
+  `deepseek/deepseek-v4.1-flash-1214`,
+  `deepseek-ai/DeepSeek-V4.1-Flash-1214`): 16B active in decode (MoE, 552B
+  total), carried over from V4.1 Flash, whose config is identical (tier 2).
+- Point `deepseek-flash` at `deepseek-v4.1-flash-1214` instead of
+  `deepseek-v4.1-flash`: DeepSeek's API has served that version under the name
+  since 2026-12-14. The size is the same and only its range widens a little
+  (tier 2 instead of 1); this corrects a mapping, not the model's energy use.
+- Add Claude Opus 5.6 (`claude-opus-5-6`, `claude-opus-5.6`,
+  `anthropic/claude-opus-5.6`, `global.anthropic.claude-opus-5-6`) as a proxy
+  of `claude-opus-5-5`, and Claude Sonnet 5.6 (`claude-sonnet-5-6`,
+  `claude-sonnet-5.6`, `anthropic/claude-sonnet-5.6`,
+  `global.anthropic.claude-sonnet-5-6`) as a proxy of `claude-sonnet-5-5`.
+  Anthropic publishes no size for either.
+
 ## 0.2.17 — 2026-12-21
 
 Data-only release; method version unchanged (0.3.0). It adds Gemini Helium as

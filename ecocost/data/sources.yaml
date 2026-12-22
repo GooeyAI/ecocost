@@ -152,6 +152,7 @@ sources:
       - openai.com/index
       - anthropic.com
       - platform.claude.com
+      - api-docs.deepseek.com
       - mistral.ai
       - ai.google.dev
       - blog.google

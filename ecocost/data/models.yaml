@@ -1107,6 +1107,32 @@ models:
       source: https://raw.githubusercontent.com/ml-energy/leaderboard/master/public/data/tasks/lm-arena-chat.json
       note: Base Qwen3-30B-A3B on ML.ENERGY v3.0; LoRA fine-tune has identical compute. min = max-batch steady state,
         max = batch-8; production sits between.
+  deepseek-v4.1-flash-1214:
+    label: DeepSeek V4.1 Flash 1214
+    creator: DeepSeek
+    open_weights: true
+    total_params_b: 552
+    aliases:
+    - deepseek/deepseek-v4.1-flash-1214
+    - deepseek-ai/DeepSeek-V4.1-Flash-1214
+    - deepseek-flash                     # DeepSeek's API name, served by this version since 2026-12-14
+    active_params_b:
+      value: 16
+      unit: B
+      tier: 2
+      source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+      note: "Carried over from DeepSeek-V4.1-Flash, whose card gives 552B backbone parameters, 8B active in prefill and 16B in decode; decode figure used. The 1214 card gives no parameter count and calls it 'an upgraded release building on' V4.1-Flash; its config.json and tensor counts are identical to V4.1-Flash's. The weights repo counts 763.2B: the 552B leaves out 196B of Engram lookup parameters and about 15B of other modules."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-22'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-22'
+      sources:
+      - resource: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+      - resource: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/config.json
+      - resource: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+      - resource: https://api-docs.deepseek.com/quick_start/pricing
+      - resource: https://api-docs.deepseek.com/updates
   deepseek-v4.1-flash:
     label: DeepSeek V4.1 Flash
     creator: DeepSeek
@@ -1114,7 +1140,6 @@ models:
     total_params_b: 552
     aliases:
     - accounts/fireworks/models/deepseek-v4p1-flash
-    - deepseek-flash
     active_params_b:
       value: 16
       unit: B
@@ -2457,6 +2482,10 @@ models:
     - anthropic.claude-opus-5-5
     - anthropic/claude-opus-5.5
     - claude-opus-5.5
+    proxies:
+    - ids: [claude-opus-5-6, claude-opus-5.6, anthropic/claude-opus-5.6, global.anthropic.claude-opus-5-6]
+      note: "Anthropic publishes no size for Claude Opus 5.6 (released 2026-12-21); EcoLogits has no entry for it and Epoch AI lists no parameter count (both checked 2026-12-22). Anthropic's launch post calls Opus 5.5 'its predecessor' and says Opus 5.6 'is available at the same price'. It does not say one is based on the other, so treat this as a rough stand-in."
+      source: https://www.anthropic.com/news/claude-opus-5-6
     active_params_b:
       value: 118
       unit: B
@@ -2483,6 +2512,9 @@ models:
     - anthropic/claude-sonnet-5.5
     - claude-sonnet-5.5
     proxies:
+    - ids: [claude-sonnet-5-6, claude-sonnet-5.6, anthropic/claude-sonnet-5.6, global.anthropic.claude-sonnet-5-6]
+      note: "Anthropic publishes no size for Claude Sonnet 5.6 (released 2026-12-21); EcoLogits has no entry for it and Epoch AI lists no parameter count (both checked 2026-12-22). Anthropic's launch post, which covers both 5.6 models, says they 'are priced the same as their predecessors' and compares Sonnet 5.6 with Sonnet 5.5 throughout. It does not say one is based on the other, so treat this as a rough stand-in."
+      source: https://www.anthropic.com/news/claude-opus-5-6
     - ids: [claude-sonnet-4-20250514, claude-4-sonnet-20250514]
       note: "Anthropic's deprecations page lists claude-sonnet-5-5 as the recommended replacement for claude-sonnet-4-20250514 (Claude Sonnet 4, retired 2026-06-15). Anthropic publishes no size for Sonnet 4 and EcoLogits has no entry for it as of 2026-11-28. claude-4-sonnet-20250514 is an alternate id for the same snapshot, listed in Anthropic's SDK and by LiteLLM."
       source: https://platform.claude.com/docs/en/about-claude/model-deprecations
