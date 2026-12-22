@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.18 — 2026-12-22
+
+Data-only release; method version unchanged (0.3.0). It adds DeepSeek V4.1
+Flash 1214 as a record and Claude Opus 5.6 and Claude Sonnet 5.6 as proxies.
+`deepseek-flash` keeps its point estimate with a slightly wider range. Every
+other id that resolved in 0.2.17 gives the same numbers.
 
 - Add DeepSeek V4.1 Flash 1214 (`deepseek-v4.1-flash-1214`,
   `deepseek/deepseek-v4.1-flash-1214`,
