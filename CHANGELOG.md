@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- GLM-5.4: mark its weights as open, now that Z.ai has published them, and cite
+  its own `config.json` for the size instead of GLM-5's. The config gives 53.5B
+  parameters applied per token, so the value stays 54B (tier 2) and no estimate
+  changes; `active_params_undisclosed` no longer appears in its reasons.
+
 ## 0.2.18 — 2026-12-22
 
 Data-only release; method version unchanged (0.3.0). It adds DeepSeek V4.1
