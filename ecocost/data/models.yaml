@@ -414,7 +414,7 @@ models:
   glm-5.4:
     label: GLM-5.4
     creator: Z.ai
-    open_weights: false
+    open_weights: true
     total_params_b: 744
     aliases:
     - zai/glm-5.4      # Vercel AI Gateway id
@@ -424,18 +424,19 @@ models:
       value: 54
       unit: B
       tier: 2
-      source: https://huggingface.co/zai-org/GLM-5
-      note: "Z.ai's release post (https://z.ai/blog/glm-5.4) states no active count, and the weights are not published: 'We plan to open-source the model weights responsibly after completing necessary safety hardening.' It says 'GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations', 'at the 750B scale', giving 'a deeper network without increasing the parameter count'. GLM-5 card: 744B total, 40B active; its config.json has 78 layers. The 28 looped layers run twice per token, so parameters applied per token = 40B x (1 + 28/78) = 54B; the distinct active parameters stay 40B. Computing per layer from GLM-5's config.json (excluding embeddings, LM head and the MTP layer; second pass without the DSA indexer, whose indices the post says are reused) also gives about 54B. total_params_b is the GLM-5 card's count (its weights repo counts 753.9B); the loop's per-token gates and the vision stack are unstated and not counted. Mistral's launch page lists '750B Active Parameters', which is the total scale, not an active count."
+      source: https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json
+      note: "Computed from GLM-5.4's config.json; the model card and Z.ai's release post state no active count. 78 layers: 26 prelude (loop_prelude_layers), 28 looped (loop_layers) run twice (loop_cycles 2), 24 coda (loop_coda_layers). Attention, 8 routed experts plus 1 shared (dense MLP in the first 3 layers) and router come to 39.1B over one pass and 14.2B for the second pass of the 28 looped layers; the 21 full DSA indexers add 0.2B, and the second pass reuses the first's indices (per the release post). That is 53.5B applied per token, excluding embeddings, LM head, the MTP layer and the vision encoder (54.4B if the GLM-5 card's 40B active is scaled by 1 + 28/78). The distinct active parameters stay about 40B: the release post says 'GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations', and of Loop Transformers in general that they give 'a deeper network without increasing the parameter count'. total_params_b is the GLM-5 card's count; the GLM-5.4 weights repo counts 754.0B with the MTP layer and vision encoder. Mistral's launch page lists '750B Active Parameters', which is the total scale, not an active count."
     provenance:
-      generated: {by: 'agent:claude-model-research', at: '2026-12-17'}
+      generated: {by: 'agent:claude-model-research', at: '2026-12-23'}
       verified: []
       status: draft
-      stale_after: '2027-06-17'
+      stale_after: '2027-06-23'
       sources:
+      - resource: https://huggingface.co/zai-org/GLM-5.4
+      - resource: https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json
       - resource: https://z.ai/blog/glm-5.4
       - resource: https://docs.z.ai/guides/llm/glm-5.4
       - resource: https://huggingface.co/zai-org/GLM-5
-      - resource: https://huggingface.co/zai-org/GLM-5/blob/main/config.json
       - resource: https://vercel.com/ai-gateway/models/zai/glm-5.4
       - resource: https://mistral.ai/news/glm-5-4
   glm-5.3:
@@ -633,6 +634,56 @@ models:
       stale_after: '2027-03-31'
       sources:
       - resource: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+  mistral-5-flash:
+    label: Mistral 5 Flash
+    creator: Mistral
+    open_weights: true
+    total_params_b: 422.1
+    aliases:
+    - mistral-5-0-flash  # Mistral's docs list it with mistral-5-flash
+    - mistral/mistral-5-flash  # Vercel AI Gateway and Requesty id
+    - mistralai/mistral-5-flash  # OpenRouter id
+    - mistralai/nemochonk-flash-422b-a24b-preview
+    active_params_b:
+      value: 24.1
+      unit: B
+      tier: 1
+      source: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+      note: "MoE, 24.1B active and 422.1B total per the model card and Mistral's docs (the launch post rounds to 24B and 422B). A public preview. The total leaves out the vision encoder (1.6B per the docs) and the MTP layers; the weights repo counts about 435.5B with both (4-bit expert weights unpacked). No measured inference energy is published."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-24'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-24'
+      sources:
+      - resource: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+      - resource: https://docs.mistral.ai/models/mistral-5-flash
+      - resource: https://mistral.ai/news/mistral-5/
+  mistral-5-nano:
+    label: Mistral 5 Nano
+    creator: Mistral
+    open_weights: true
+    total_params_b: 95.2
+    aliases:
+    - mistral-5-0-nano  # Mistral's docs list it with mistral-5-nano
+    - mistral/mistral-5-nano  # Vercel AI Gateway and Requesty id
+    - mistralai/mistral-5-nano  # OpenRouter id
+    - mistralai/nemochonk-nano-95b-a7b-preview
+    active_params_b:
+      value: 6.7
+      unit: B
+      tier: 1
+      source: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+      note: "MoE, 6.7B active and 95.2B total per the model card and Mistral's docs (the launch post rounds to 7B and 95B). A public preview; the card gives the precision as MXFP4. The total leaves out the vision encoder (1.6B per the docs) and the MTP layers; the weights repo counts about 100.2B with both (4-bit expert weights unpacked). No measured inference energy is published."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-24'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-24'
+      sources:
+      - resource: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+      - resource: https://docs.mistral.ai/models/mistral-5-nano
+      - resource: https://mistral.ai/news/mistral-5/
   mistral-large-4:
     label: Mistral Large 4
     creator: Mistral
@@ -2777,6 +2828,7 @@ models:
     aliases:
     - google/gemini-4-argon
     - gemini/gemini-4-argon
+    - vertex/gemini-4-argon@eu  # Requesty's id for the EU region
     active_params_b:
       value: 219
       unit: B
