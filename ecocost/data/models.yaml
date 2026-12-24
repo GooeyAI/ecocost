@@ -634,6 +634,56 @@ models:
       stale_after: '2027-03-31'
       sources:
       - resource: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+  mistral-5-flash:
+    label: Mistral 5 Flash
+    creator: Mistral
+    open_weights: true
+    total_params_b: 422.1
+    aliases:
+    - mistral-5-0-flash  # Mistral's docs list it with mistral-5-flash
+    - mistral/mistral-5-flash  # Vercel AI Gateway and Requesty id
+    - mistralai/mistral-5-flash  # OpenRouter id
+    - mistralai/nemochonk-flash-422b-a24b-preview
+    active_params_b:
+      value: 24.1
+      unit: B
+      tier: 1
+      source: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+      note: "MoE, 24.1B active and 422.1B total per the model card and Mistral's docs (the launch post rounds to 24B and 422B). A public preview. The total leaves out the vision encoder (1.6B per the docs) and the MTP layers; the weights repo counts about 435.5B with both (4-bit expert weights unpacked). No measured inference energy is published."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-24'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-24'
+      sources:
+      - resource: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+      - resource: https://docs.mistral.ai/models/mistral-5-flash
+      - resource: https://mistral.ai/news/mistral-5/
+  mistral-5-nano:
+    label: Mistral 5 Nano
+    creator: Mistral
+    open_weights: true
+    total_params_b: 95.2
+    aliases:
+    - mistral-5-0-nano  # Mistral's docs list it with mistral-5-nano
+    - mistral/mistral-5-nano  # Vercel AI Gateway and Requesty id
+    - mistralai/mistral-5-nano  # OpenRouter id
+    - mistralai/nemochonk-nano-95b-a7b-preview
+    active_params_b:
+      value: 6.7
+      unit: B
+      tier: 1
+      source: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+      note: "MoE, 6.7B active and 95.2B total per the model card and Mistral's docs (the launch post rounds to 7B and 95B). A public preview; the card gives the precision as MXFP4. The total leaves out the vision encoder (1.6B per the docs) and the MTP layers; the weights repo counts about 100.2B with both (4-bit expert weights unpacked). No measured inference energy is published."
+    provenance:
+      generated: {by: 'agent:claude-model-research', at: '2026-12-24'}
+      verified: []
+      status: draft
+      stale_after: '2027-06-24'
+      sources:
+      - resource: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+      - resource: https://docs.mistral.ai/models/mistral-5-nano
+      - resource: https://mistral.ai/news/mistral-5/
   mistral-large-4:
     label: Mistral Large 4
     creator: Mistral
@@ -2778,6 +2828,7 @@ models:
     aliases:
     - google/gemini-4-argon
     - gemini/gemini-4-argon
+    - vertex/gemini-4-argon@eu  # Requesty's id for the EU region
     active_params_b:
       value: 219
       unit: B

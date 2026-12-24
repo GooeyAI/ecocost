@@ -6,6 +6,15 @@
   its own `config.json` for the size instead of GLM-5's. The config gives 53.5B
   parameters applied per token, so the value stays 54B (tier 2) and no estimate
   changes; `active_params_undisclosed` no longer appears in its reasons.
+- Add Mistral 5 Flash (`mistral-5-flash`, `mistral-5-0-flash`,
+  `mistral/mistral-5-flash`, `mistralai/mistral-5-flash`,
+  `mistralai/NemoChonk-Flash-422B-A24B-Preview`): 24.1B active (MoE, 422.1B
+  total), from its model card.
+- Add Mistral 5 Nano (`mistral-5-nano`, `mistral-5-0-nano`,
+  `mistral/mistral-5-nano`, `mistralai/mistral-5-nano`,
+  `mistralai/NemoChonk-Nano-95B-A7B-Preview`): 6.7B active (MoE, 95.2B total),
+  from its model card.
+- Add `vertex/gemini-4-argon@eu` as an alias of `gemini-4-argon`.
 
 ## 0.2.18 — 2026-12-22
 
