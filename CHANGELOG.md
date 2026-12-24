@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.19 — 2026-12-24
+
+Data-only release; method version unchanged (0.3.0). It adds Mistral 5 Flash
+and Mistral 5 Nano as records, and marks GLM-5.4's weights as open and sizes it
+from its own config. Every id that resolved in 0.2.18 gives the same numbers.
 
 - GLM-5.4: mark its weights as open, now that Z.ai has published them, and cite
   its own `config.json` for the size instead of GLM-5's. The config gives 53.5B
