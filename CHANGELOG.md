@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Cite LMSYS's DeepSeek-V3 benchmark on H100s for the prefill utilization
+  default instead of a page that is no longer reachable. The value stays 50%
+  (30 to 70%, tier 3), so no estimate changes.
+
 ## 0.2.18 — 2026-12-22
 
 Data-only release; method version unchanged (0.3.0). It adds DeepSeek V4.1
