@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.19 — 2026-12-28
+
+Data-only release; method version unchanged (0.3.0). It adds Mistral 5 Flash,
+Mistral 5 Nano and Claude Haiku 4.5 as records and three retired Claude 3
+models as proxies, and marks GLM-5.4's weights as open and sizes it from its
+own config. Every id that resolved in 0.2.18 gives the same numbers.
 
 - GLM-5.4: mark its weights as open, now that Z.ai has published them, and cite
   its own `config.json` for the size instead of GLM-5's. The config gives 53.5B
