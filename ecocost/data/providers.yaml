@@ -38,8 +38,18 @@ _defaults:
     max: 0.70
     unit: fraction of peak FLOPS
     tier: 3
-    source: https://zeroentropy.dev/concepts/mfu/
-    note: Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32.
+    source: https://www.lmsys.org/blog/2025-05-05-large-scale-ep/#performance-analysis-of-prefill-and-decode-phases
+    note: >-
+      Derived from measured input tokens/s at 2 FLOPs per active parameter,
+      over the H100's 989 TFLOPS BF16 peak. LMSYS ran DeepSeek-V3 (37B active)
+      at 57,674, 54,543 and 50,302 tokens/s per 8x H100 node for 1K, 2K and 4K
+      prompts: 54%, 51% and 47%. Min is DeepSeek's production average, quoted
+      there as 32,206 tokens/s per H800 node without cache hits: 30%. Max
+      covers unmodified Llama 3.1 8B on one H100 at 40.3K tokens/s (almost all input), 65%
+      (arxiv.org/abs/2410.03960, Table A.3). Tier 3 because a few deployments
+      stand in for every provider. DeepSeek runs partly in FP8; the percentages
+      hold only against the BF16 peak used here. Utilization falls on very long
+      prompts.
   pue_default: &pue_default
     value: 1.2
     min: 1.1
