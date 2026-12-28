@@ -15,6 +15,14 @@
   `mistralai/NemoChonk-Nano-95B-A7B-Preview`): 6.7B active (MoE, 95.2B total),
   from its model card.
 - Add `vertex/gemini-4-argon@eu` as an alias of `gemini-4-argon`.
+- Add Claude Haiku 4.5 (`claude-haiku-4-5`, `claude-haiku-4-5-20251001`,
+  `anthropic.claude-haiku-4-5`,
+  `global.anthropic.claude-haiku-4-5-20251001-v1:0`): 19B (10-35B, dense),
+  from EcoLogits (tier 2).
+- Add three retired Claude 3 models as proxies of the replacements Anthropic
+  lists for them: `claude-3-haiku-20240307` of `claude-haiku-4-5`,
+  `claude-3-sonnet-20240229` of `claude-sonnet-5-5` and
+  `claude-3-opus-20240229` of `claude-opus-4-8`.
 
 ## 0.2.18 — 2026-12-22
 
